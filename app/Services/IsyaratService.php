@@ -11,12 +11,12 @@ class IsyaratService
     {
         return [
             // Alif & Hamzah (Jempol ke atas)
-            'ا' => ['file' => 'A.png', 'nama' => 'Alif', 'latin' => 'A', 'arab' => 'اَ'],
-            'أ' => ['file' => 'A.png', 'nama' => 'Alif / Hamzah', 'latin' => 'A', 'arab' => 'أَ'],
-            'إ' => ['file' => 'A.png', 'nama' => 'Alif / Hamzah', 'latin' => 'A', 'arab' => 'إَ'],
-            'آ' => ['file' => 'A.png', 'nama' => 'Alif Madd', 'latin' => 'Aa', 'arab' => 'آ'],
-            'ء' => ['file' => 'A.png', 'nama' => 'Hamzah', 'latin' => 'A', 'arab' => 'ءَ'],
-            'ٱ' => ['file' => 'A.png', 'nama' => 'Alif Washal', 'latin' => 'A', 'arab' => 'ٱ'],
+            'ا' => ['file' => 'a.png', 'nama' => 'Alif', 'latin' => 'A', 'arab' => 'اَ'],
+            'أ' => ['file' => 'a.png', 'nama' => 'Alif / Hamzah', 'latin' => 'A', 'arab' => 'أَ'],
+            'إ' => ['file' => 'a.png', 'nama' => 'Alif / Hamzah', 'latin' => 'A', 'arab' => 'إَ'],
+            'آ' => ['file' => 'a.png', 'nama' => 'Alif Madd', 'latin' => 'Aa', 'arab' => 'آ'],
+            'ء' => ['file' => 'a.png', 'nama' => 'Hamzah', 'latin' => 'A', 'arab' => 'ءَ'],
+            'ٱ' => ['file' => 'a.png', 'nama' => 'Alif Washal', 'latin' => 'A', 'arab' => 'ٱ'],
 
             // Ba (Telunjuk ke atas)
             'ب' => ['file' => 'ba.png', 'nama' => 'Ba', 'latin' => 'Ba', 'arab' => 'بَ'],
@@ -58,16 +58,16 @@ class IsyaratService
             'ش' => ['file' => 'sya.png', 'nama' => 'Syin', 'latin' => 'Sya', 'arab' => 'شَ'],
 
             // Shad (Kepalan tangan tertutup)
-            'ص' => ['file' => 'sha.png', 'nama' => 'Shad', 'latin' => 'Sha', 'arab' => 'صَ'],
+            'ص' => ['file' => 'sho.png', 'nama' => 'Shad', 'latin' => 'Sha', 'arab' => 'صَ'],
 
             // Dhad (Kepalan tangan jempol keluar)
-            'ض' => ['file' => 'dha.png', 'nama' => 'Dhad', 'latin' => 'Dha', 'arab' => 'ضَ'],
+            'ض' => ['file' => 'dho.png', 'nama' => 'Dhad', 'latin' => 'Dha', 'arab' => 'ضَ'],
 
             // Tha (Telunjuk tegak, jempol melingkar)
-            'ط' => ['file' => 'tha.png', 'nama' => 'Tha', 'latin' => 'Tha', 'arab' => 'طَ'],
+            'ط' => ['file' => 'tho.png', 'nama' => 'Tha', 'latin' => 'Tha', 'arab' => 'طَ'],
 
             // Zha / Dzha (Telunjuk & kelingking ke samping)
-            'ظ' => ['file' => 'dzha.png', 'nama' => 'Zha', 'latin' => 'Zha', 'arab' => 'ظَ'],
+            'ظ' => ['file' => 'dzho.png', 'nama' => 'Zha', 'latin' => 'Zha', 'arab' => 'ظَ'],
 
             // 'Ain (Dua jari mendatar ke samping)
             'ع' => ['file' => "'a.png", 'nama' => "'Ain", 'latin' => "'A", 'arab' => 'عَ'],

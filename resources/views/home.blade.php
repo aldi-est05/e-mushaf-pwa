@@ -13,8 +13,9 @@
     $totalAyatAktif = 7;
     $persenProgress = 0;
     $tanggalRiwayatFormatted = 'Hari ini';
+    $sudahPernahMurojaah = (bool) ($user && $riwayatTerakhir && $riwayatTerakhir->surah);
 
-    if ($user && $riwayatTerakhir && $riwayatTerakhir->surah) {
+    if ($sudahPernahMurojaah) {
         $surahAktif = $riwayatTerakhir->surah;
         $nomorAyatAktif = $riwayatTerakhir->last_ayat_number ?: 1;
         $totalAyatAktif = $surahAktif->jumlah_ayat ?: 1;
@@ -29,7 +30,7 @@
         $surahAktif = $surahDefault;
         $totalAyatAktif = $surahAktif->jumlah_ayat ?: 7;
         $nomorAyatAktif = 1;
-        $persenProgress = 14;
+        $persenProgress = 0;
     }
 @endphp
 
@@ -49,15 +50,17 @@
                 <div class="flex items-center gap-2 mb-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shadow-2xs">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Lanjutkan Muroja’ah Terakhir
+                        {{ $sudahPernahMurojaah ? 'Lanjutkan Muroja’ah Terakhir' : 'Mulai Muroja’ah Pertama Anda' }}
                     </span>
-                    <span class="text-xs text-gray-400 font-medium hidden sm:inline">
-                        {{ $tanggalRiwayatFormatted }}
-                    </span>
+                    @if ($sudahPernahMurojaah)
+                        <span class="text-xs text-gray-400 font-medium hidden sm:inline">
+                            {{ $tanggalRiwayatFormatted }}
+                        </span>
+                    @endif
                 </div>
 
                 <p class="text-xs sm:text-sm text-gray-600 mt-1">
-                    Sempurnakan hafalan Anda dari titik terakhir:
+                    {{ $sudahPernahMurojaah ? 'Sempurnakan hafalan Anda dari titik terakhir:' : 'Yuk mulai dari surah pertama Juz 30:' }}
                 </p>
 
                 <div class="flex flex-wrap items-baseline gap-3 mt-2">
@@ -94,7 +97,7 @@
                 <div class="mt-6 flex flex-wrap items-center gap-3">
                     <a href="{{ route('murojaah.practice', $surahAktif ?: 1) }}#ayat-{{ $nomorAyatAktif }}"
                        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition shadow-xs group cursor-pointer">
-                        <span>Lanjutkan Muroja’ah</span>
+                        <span>{{ $sudahPernahMurojaah ? 'Lanjutkan Muroja’ah' : 'Mulai Muroja’ah' }}</span>
                         <span class="group-hover:translate-x-1 transition-transform">→</span>
                     </a>
 

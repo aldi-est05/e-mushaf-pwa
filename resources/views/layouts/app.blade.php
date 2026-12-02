@@ -7,6 +7,10 @@
 
     <title>@yield('title', 'E-Mushaf Isyarat Hijaiyah')</title>
 
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="icon" href="{{ asset('icons/icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -247,8 +251,8 @@
             <header class="border-b border-gray-200/80 bg-white">
                 <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
 
-                    {{-- Search Bar & Tombol Menu Mobile --}}
-                    <div class="flex items-center gap-3 flex-1 max-w-md">
+                    {{-- Tombol Menu Mobile & Sapaan Singkat --}}
+                    <div class="flex items-center gap-3 flex-1 min-w-0">
                         <button type="button"
                                 id="mobile-menu-button"
                                 aria-controls="mobile-menu"
@@ -257,21 +261,18 @@
                             ☰
                         </button>
 
-                        <form action="{{ route('surah.index') }}" method="GET" class="relative flex-1">
-                            <input
-                                type="search"
-                                name="q"
-                                value="{{ request('q') }}"
-                                placeholder="Search..."
-                                style="padding-left: 2.5rem !important;"
-                                class="w-full pl-10 pr-4 py-2 bg-gray-100 hover:bg-gray-200/60 focus:bg-white border-none rounded-xl text-sm font-medium text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
-                            >
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                </svg>
-                            </div>
-                        </form>
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-bold text-gray-900 leading-tight">
+                                @auth
+                                    Assalamu'alaikum, {{ explode(' ', auth()->user()->name)[0] }}
+                                @else
+                                    Selamat Datang di E-Mushaf
+                                @endauth
+                            </p>
+                            <p class="truncate text-[11px] text-gray-400 font-medium">
+                                Yuk mulai membaca &amp; muraja'ah hari ini
+                            </p>
+                        </div>
                     </div>
 
                     {{-- Right Header: HANYA NOTIFIKASI & AKUN --}}
@@ -504,17 +505,60 @@
             @endif
 
             {{-- KONTEN HALAMAN --}}
-            <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+            <main class="flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-6">
                 @yield('content')
             </main>
 
             {{-- FOOTER SEDERHANA --}}
-            <footer class="border-t border-gray-200/60 bg-white py-4 text-center text-xs text-gray-400">
+            <footer class="hidden lg:block border-t border-gray-200/60 bg-white py-4 text-center text-xs text-gray-400">
                 E-Mushaf Isyarat Hijaiyah &copy; {{ date('Y') }} · Membantu Hafalan Al-Qur'an Indonesia
             </footer>
 
         </div>
     </div>
+
+    {{-- NAVIGASI BAWAH (MOBILE) --}}
+    <nav class="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi utama mobile">
+        <div class="grid grid-cols-4">
+            @php
+                $bottomNavActive = fn ($routes) => in_array($currentRoute, $routes, true);
+            @endphp
+
+            <a href="{{ route('home') }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {{ $bottomNavActive(['home']) ? 'text-emerald-700' : 'text-gray-400' }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Beranda</span>
+            </a>
+
+            <a href="{{ route('surah.index') }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {{ $bottomNavActive(['surah.index', 'surah.show']) ? 'text-emerald-700' : 'text-gray-400' }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg>
+                <span>Baca Qur'an</span>
+            </a>
+
+            @auth
+                <a href="{{ route('murojaah.index') }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {{ $bottomNavActive(['murojaah.index', 'murojaah.practice']) ? 'text-emerald-700' : 'text-gray-400' }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                    <span>Muraja'ah</span>
+                </a>
+            @else
+                <button type="button" onclick="openGuestMurojaahModal('{{ route('murojaah.index') }}')" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {{ $bottomNavActive(['murojaah.index', 'murojaah.practice']) ? 'text-emerald-700' : 'text-gray-400' }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                    <span>Muraja'ah</span>
+                </button>
+            @endauth
+
+            @auth
+                <a href="{{ route('progres.index') }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {{ $bottomNavActive(['progres.index']) ? 'text-emerald-700' : 'text-gray-400' }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Progres</span>
+                </a>
+            @else
+                <button type="button" onclick="openGuestProgresModal()" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold {{ $bottomNavActive(['progres.index']) ? 'text-emerald-700' : 'text-gray-400' }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Progres</span>
+                </button>
+            @endauth
+        </div>
+    </nav>
 
     {{-- SCRIPT INTERAKSI HEADER & NOTIFIKASI PWA --}}
     <script>
@@ -847,6 +891,17 @@
             </div>
         </div>
     </div>
+
+    {{-- Registrasi Service Worker agar aplikasi bisa dipasang & dipakai offline (PWA) --}}
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch((err) => {
+                    console.log('Gagal mendaftarkan service worker:', err);
+                });
+            });
+        }
+    </script>
 
     @stack('scripts')
 </body>

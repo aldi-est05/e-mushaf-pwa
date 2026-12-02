@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#064e3b">
     <title>Daftar Akun - E-Mushaf Isyarat Hijaiyah</title>
 
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="icon" href="{{ asset('icons/icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -64,7 +68,7 @@
                 <div class="mt-6 pt-5 border-t border-white/15 space-y-2.5 text-left max-w-xs mx-auto text-xs text-emerald-200">
                     <div class="flex items-center gap-2.5">
                         <span class="text-emerald-400 font-bold">✓</span>
-                        <span>Membaca Al-Qur'an 30 Juz & Isyarat Tangan</span>
+                        <span>Membaca Al-Qur'an Juz 30 & Isyarat Tangan</span>
                     </div>
                     <div class="flex items-center gap-2.5">
                         <span class="text-emerald-400 font-bold">✓</span>
@@ -288,6 +292,14 @@
                 if (eye) eye.classList.add('hidden');
                 btnEl.setAttribute('aria-label', 'Tampilkan kata sandi');
             }
+        }
+    </script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
         }
     </script>
 

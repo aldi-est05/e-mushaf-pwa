@@ -7,6 +7,10 @@
 
     <title>{{ $surah->nama_latin }} (Type 1: Baca & Isyarat) - E-Mushaf</title>
 
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="icon" href="{{ asset('icons/icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -49,7 +53,7 @@
         </div>
     </header>
 
-    <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8 space-y-6">
+    <main class="mx-auto max-w-4xl px-4 py-6 pb-24 sm:px-6 sm:py-8 lg:pb-8 space-y-6">
 
         {{-- INFORMASI KEPALA SURAH --}}
         <section class="rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 p-6 text-center text-white shadow-lg sm:p-8 relative overflow-hidden">
@@ -106,15 +110,6 @@
                             aria-pressed="true"
                             class="rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition cursor-pointer">
                         Terjemahan
-                    </button>
-
-                    {{-- Toggle Al-Qur'an Isyarat --}}
-                    <button id="toggle-isyarat"
-                            type="button"
-                            aria-pressed="true"
-                            class="rounded-xl bg-emerald-100/80 border border-emerald-300 px-3 py-1.5 text-xs font-bold text-emerald-900 hover:bg-emerald-200 transition cursor-pointer flex items-center gap-1.5">
-                        <span>✋</span>
-                        <span id="isyarat-toggle-text">Sembunyikan Isyarat</span>
                     </button>
                 </div>
             </div>
@@ -279,20 +274,6 @@
                 btnTrans.classList.toggle('text-emerald-800', transVisible);
             });
 
-            // Toggle Al-Qur'an Isyarat
-            const btnIsyarat = document.getElementById('toggle-isyarat');
-            const isyaratBoxes = document.querySelectorAll('.isyarat-box');
-            const isyaratText = document.getElementById('isyarat-toggle-text');
-            let isyaratVisible = true;
-            btnIsyarat?.addEventListener('click', () => {
-                isyaratVisible = !isyaratVisible;
-                isyaratBoxes.forEach(el => el.classList.toggle('hidden', !isyaratVisible));
-                if (isyaratText) {
-                    isyaratText.textContent = isyaratVisible ? 'Sembunyikan Isyarat' : 'Tampilkan Isyarat';
-                }
-                btnIsyarat.classList.toggle('bg-emerald-100/80', isyaratVisible);
-            });
-
             // Auto-Save Posisi Bacaan saat Scroll (Untuk Riwayat Membaca)
             @if (auth()->check())
                 const articles = [...document.querySelectorAll('[data-ayat-number]')];
@@ -388,6 +369,36 @@
                 buttonEl.disabled = false;
                 buttonEl.classList.remove('opacity-70');
             }
+        }
+    </script>
+
+    {{-- NAVIGASI BAWAH (MOBILE) --}}
+    <nav class="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]" aria-label="Navigasi utama mobile">
+        <div class="grid grid-cols-4">
+            <a href="{{ route('home') }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold text-gray-400">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span>Beranda</span>
+            </a>
+            <a href="{{ route('surah.index') }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold text-emerald-700">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg>
+                <span>Baca Qur'an</span>
+            </a>
+            <a href="{{ route('murojaah.practice', $surah) }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold text-gray-400">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                <span>Muraja'ah</span>
+            </a>
+            <a href="{{ route('progres.index') }}" class="flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold text-gray-400">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                <span>Progres</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
         }
     </script>
 

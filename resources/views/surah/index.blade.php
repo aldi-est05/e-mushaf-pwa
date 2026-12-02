@@ -32,6 +32,22 @@
                 {{ $surahs->count() }} Surah
             </div>
         </div>
+
+        {{-- PENCARIAN SURAH (satu-satunya fitur pencarian di aplikasi ini) --}}
+        <form action="{{ route('surah.index') }}" method="GET" class="relative mt-4 max-w-md">
+            <input
+                type="search"
+                name="q"
+                value="{{ request('q') }}"
+                placeholder="Cari nama surah atau arti..."
+                class="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 transition"
+            >
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+        </form>
     </section>
 
     {{-- DAFTAR SURAH --}}
